@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+aiofiles
+python-multipart
+sqlalchemy
+pydantic
+sentence-transformers
+faiss-cpu
+black
