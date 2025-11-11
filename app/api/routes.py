@@ -9,7 +9,8 @@ router = APIRouter()
 @router.get("/health")
 def health_check():
     """
-    Health check endpoint
+    [GET] endpoint:`/health` 
+    API to check health
     """
     resp = {"status": 200, "message": "API backend is healthy"}
     logger.info(resp)
@@ -19,7 +20,8 @@ def health_check():
 @router.post("/upload")
 async def upload_file(file: UploadFile = File(...)):
     """
-    single document support for now
+    [POST] endpoint:`/upload` 
+    API to upload the document
     """
     try:
         result = await upload_and_save_file(file)
