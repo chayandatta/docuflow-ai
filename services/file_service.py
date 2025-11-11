@@ -7,11 +7,8 @@ from core.config import logger
 
 
 # MIME types
-ALLOWED_TYPES = [
-    "application/pdf",
-    "text/plain",
-    "application/msword"
-]
+ALLOWED_TYPES = ["application/pdf", "text/plain", "application/msword"]
+
 
 def sanitize_filename(filename: str) -> str:
     return os.path.basename(filename).replace(" ", "_")
@@ -24,7 +21,9 @@ async def upload_and_save_file(file: UploadFile) -> dict:
         # resp = { "status": 400, "message": f"Unsupported file type: {file.content_type}"}
         # return JSONResponse(resp)
         logger.warning(f"Rejected upload: unsupported type {file.content_type}")
-        raise HTTPException(status_code=400, detail=f"Unsupported file type: {file.content_type}")
+        raise HTTPException(
+            status_code=400, detail=f"Unsupported file type: {file.content_type}"
+        )
 
     dest_path = UPLOAD_DIR / filename
 

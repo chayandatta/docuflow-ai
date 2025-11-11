@@ -13,8 +13,8 @@ LOG_DIR = Path(os.getenv("LOG_DIR", "./logs"))
 LOG_FILE = f"{LOG_DIR}/app.log"
 
 # Ensure folder exists
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True) #upload dir
-LOG_DIR.mkdir(parents=True, exist_ok=True) # log dir
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)  # upload dir
+LOG_DIR.mkdir(parents=True, exist_ok=True)  # log dir
 
 # App envs & port
 APP_ENV = os.getenv("APP_ENV", "dev")
@@ -26,10 +26,7 @@ log_level = logging.DEBUG if APP_ENV == "dev" else logging.INFO
 logging.basicConfig(
     level=log_level,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    handlers=[
-        logging.FileHandler(LOG_FILE),
-        logging.StreamHandler()
-    ]
+    handlers=[logging.FileHandler(LOG_FILE), logging.StreamHandler()],
 )
 
 logger = logging.getLogger(__name__)

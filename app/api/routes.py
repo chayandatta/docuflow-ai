@@ -5,6 +5,7 @@ from core.config import logger
 
 router = APIRouter()
 
+
 @router.get("/health")
 def health_check():
     """
@@ -14,6 +15,7 @@ def health_check():
     logger.info(resp)
     return JSONResponse(resp)
 
+
 @router.post("/upload")
 async def upload_file(file: UploadFile = File(...)):
     """
@@ -22,11 +24,7 @@ async def upload_file(file: UploadFile = File(...)):
     try:
         result = await upload_and_save_file(file)
         return JSONResponse(
-            content={
-                "message": "File uploaded successfully",
-                **result
-            },
-            status_code=200
+            content={"message": "File uploaded successfully", **result}, status_code=200
         )
     except HTTPException as e:
         # unsupported file format
@@ -34,7 +32,9 @@ async def upload_file(file: UploadFile = File(...)):
         # logger.error(resp)
         # return JSONResponse(resp)
         logger.warning(f"Rejected upload: unsupported type {file.content_type}")
-        raise HTTPException(status_code=400, detail=f"Unsupported file type: {file.content_type}")
+        raise HTTPException(
+            status_code=400, detail=f"Unsupported file type: {file.content_type}"
+        )
 
     except Exception as e:
         # resp = { "status": 500, "message": f"File upload filed: {e}"}
