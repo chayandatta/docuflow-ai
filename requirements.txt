@@ -7,3 +7,4 @@ pydantic
 sentence-transformers
 faiss-cpu
 black
+python-dotenv

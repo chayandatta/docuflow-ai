@@ -18,7 +18,7 @@ black .
 
 to start the server
 ```
-uvicorn main:app --reload --port 8000
+python main.py
 ```
 
 https://faiss.ai/index.html#install
