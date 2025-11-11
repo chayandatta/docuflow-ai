@@ -12,5 +12,5 @@ if __name__ == "__main__":
 
     logger.info(f"Running on port {APP_PORT}")
     uvicorn.run(
-        "main:app", host="0.0.0.0", port=APP_PORT, reload=(APP_ENV == "development")
+        "main:app", host="0.0.0.0", port=APP_PORT, reload=(APP_ENV == "dev")
     )
