@@ -71,3 +71,30 @@
 2025-11-11 16:28:52,586 [DEBUG] python_multipart.multipart: Calling on_part_end with no data
 2025-11-11 16:28:52,586 [DEBUG] python_multipart.multipart: Calling on_end with no data
 2025-11-11 16:28:52,590 [INFO] core.config: {'filename': 'sample.pdf', 'path': 'data/uploads/sample.pdf', 'content_type': 'application/pdf', 'size_bytes': 1042157}
+2025-11-12 01:23:30,551 [INFO] app.core.config: Starting Docuflow-AI in dev mode...
+2025-11-12 01:23:30,552 [INFO] app.core.config: Running on port 8000
+2025-11-12 01:23:30,739 [INFO] app.core.config: Starting Docuflow-AI in dev mode...
+2025-11-12 01:23:30,743 [DEBUG] asyncio: Using selector: KqueueSelector
+2025-11-12 01:23:47,187 [INFO] app.core.config: {'status': 200, 'message': 'API backend is healthy'}
+2025-11-12 01:24:10,986 [DEBUG] python_multipart.multipart: Calling on_part_begin with no data
+2025-11-12 01:24:10,986 [DEBUG] python_multipart.multipart: Calling on_header_field with data[54:73]
+2025-11-12 01:24:10,986 [DEBUG] python_multipart.multipart: Calling on_header_value with data[75:120]
+2025-11-12 01:24:10,986 [DEBUG] python_multipart.multipart: Calling on_header_end with no data
+2025-11-12 01:24:10,987 [DEBUG] python_multipart.multipart: Calling on_header_field with data[122:134]
+2025-11-12 01:24:10,987 [DEBUG] python_multipart.multipart: Calling on_header_value with data[136:151]
+2025-11-12 01:24:10,987 [DEBUG] python_multipart.multipart: Calling on_header_end with no data
+2025-11-12 01:24:10,987 [DEBUG] python_multipart.multipart: Calling on_headers_finished with no data
+2025-11-12 01:24:10,987 [DEBUG] python_multipart.multipart: Calling on_part_data with data[0:65536]
+2025-11-12 01:24:10,987 [DEBUG] python_multipart.multipart: Calling on_part_data with data[0:130864]
+2025-11-12 01:24:10,987 [DEBUG] python_multipart.multipart: Calling on_part_data with data[0:208]
+2025-11-12 01:24:10,987 [DEBUG] python_multipart.multipart: Calling on_part_data with data[0:81868]
+2025-11-12 01:24:10,987 [DEBUG] python_multipart.multipart: Calling on_part_data with data[0:49204]
+2025-11-12 01:24:10,988 [DEBUG] python_multipart.multipart: Calling on_part_data with data[0:131072]
+2025-11-12 01:24:10,988 [DEBUG] python_multipart.multipart: Calling on_part_data with data[0:131072]
+2025-11-12 01:24:10,988 [DEBUG] python_multipart.multipart: Calling on_part_data with data[0:65536]
+2025-11-12 01:24:10,988 [DEBUG] python_multipart.multipart: Calling on_part_data with data[0:131072]
+2025-11-12 01:24:10,988 [DEBUG] python_multipart.multipart: Calling on_part_data with data[0:196608]
+2025-11-12 01:24:10,988 [DEBUG] python_multipart.multipart: Calling on_part_data with data[0:59117]
+2025-11-12 01:24:10,988 [DEBUG] python_multipart.multipart: Calling on_part_end with no data
+2025-11-12 01:24:10,988 [DEBUG] python_multipart.multipart: Calling on_end with no data
+2025-11-12 01:24:10,990 [INFO] app.core.config: {'filename': 'sample.pdf', 'path': 'data/uploads/sample.pdf', 'content_type': 'application/pdf', 'size_bytes': 1042157}

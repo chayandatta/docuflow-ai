@@ -1,7 +1,7 @@
 import uvicorn
 from fastapi import FastAPI
 from app.api.routes import router as api_router
-from core.config import APP_ENV, APP_PORT, logger
+from app.core.config import APP_ENV, APP_PORT, logger
 
 app = FastAPI(title="Docuflow-ai", version="0.1.0", description="RAG Q&A system")
 

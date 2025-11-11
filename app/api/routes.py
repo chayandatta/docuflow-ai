@@ -1,7 +1,7 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from fastapi.responses import JSONResponse
-from services.file_service import upload_and_save_file
-from core.config import logger
+from app.services.file_service import upload_and_save_file
+from app.core.config import logger
 
 router = APIRouter()
 

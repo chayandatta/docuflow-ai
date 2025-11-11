@@ -2,8 +2,8 @@ import aiofiles
 import os
 import time
 from fastapi import UploadFile, HTTPException
-from core.config import UPLOAD_DIR
-from core.config import logger
+from app.core.config import UPLOAD_DIR
+from app.core.config import logger
 
 
 # MIME types
