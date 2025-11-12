@@ -2,6 +2,7 @@ import os
 import logging
 from pathlib import Path
 from dotenv import load_dotenv
+from sentence_transformers import SentenceTransformer
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 load_dotenv(BASE_DIR / ".env")
@@ -19,6 +20,13 @@ LOG_DIR.mkdir(parents=True, exist_ok=True)  # log dir
 # App envs & port
 APP_ENV = os.getenv("APP_ENV", "dev")
 APP_PORT = int(os.getenv("APP_PORT", 8000))
+
+# Load embedding model
+# EMBED_MODEL = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2") # taking a lot of time to embed
+EMBED_MODEL = SentenceTransformer("sentence-transformers/paraphrase-MiniLM-L3-v2")
+
+# Path for FAISS index
+VECTOR_STORE_PATH = BASE_DIR / "data" / "vector_store.index"
 
 # Log configure
 log_level = logging.DEBUG if APP_ENV == "dev" else logging.INFO

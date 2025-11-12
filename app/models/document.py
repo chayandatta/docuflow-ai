@@ -22,6 +22,7 @@ class UploadedDocument(Base):
     size_bytes = Column(Float, nullable=False)
     file_path = Column(String, nullable=False)
     num_chunks = Column(Integer, nullable=True, default=0)
+    processing_status = Column(String, default="pending")
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now())
 

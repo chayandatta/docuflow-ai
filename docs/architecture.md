@@ -9,6 +9,7 @@
 | size_bytes | FLOAT | File size |
 | file_path | VARCHAR | Path to file |
 | num_chunks | INTEGER | Number of text chunks |
+| processing_status | VARCHAR | pending/processing/ready |
 | created_at | DATETIME | Upload timestamp |
 | updated_at | DATETIME | Update timestamp |
 

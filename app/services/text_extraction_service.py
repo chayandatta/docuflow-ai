@@ -1,12 +1,11 @@
 import os
-import logging
 import nltk
 from pypdf import PdfReader
 from docx import Document as DocxDocument
 from app.models.document import DocumentChunk
 from sqlalchemy.ext.asyncio import AsyncSession
+from app.core.config import logger
 
-logger = logging.getLogger(__name__)
 # natural language toolkit
 # with punkt sentence tokenizer
 # https://www.nltk.org/api/nltk.tokenize.punkt.html#module-nltk.tokenize.punkt
