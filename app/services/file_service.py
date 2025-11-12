@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.document import UploadedDocument
 from app.core.config import UPLOAD_DIR
 from app.core.config import logger
+from app.services.text_extraction_service import process_and_store_chunks
 
 
 # MIME types
@@ -59,6 +60,16 @@ async def upload_and_save_file(file: UploadFile, db: AsyncSession) -> dict:
     db.add(new_doc)
     await db.commit()
     await db.refresh(new_doc)
+
+    num_chunks = await process_and_store_chunks(
+        document_id=new_doc.id,
+        file_path=str(dest_path),
+        content_type=file.content_type,
+        db=db,
+    )
+
+    new_doc.num_chunks = num_chunks
+    await db.commit()
 
     logger.info(f"File uploaded and saved to DB: {filename}")
 
