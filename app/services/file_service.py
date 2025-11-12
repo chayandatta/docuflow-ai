@@ -2,6 +2,8 @@ import aiofiles
 import os
 import time
 from fastapi import UploadFile, HTTPException
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.models.document import UploadedDocument
 from app.core.config import UPLOAD_DIR
 from app.core.config import logger
 
@@ -14,7 +16,7 @@ def sanitize_filename(filename: str) -> str:
     return os.path.basename(filename).replace(" ", "_")
 
 
-async def upload_and_save_file(file: UploadFile) -> dict:
+async def upload_and_save_file(file: UploadFile, db: AsyncSession) -> dict:
     filename = sanitize_filename(file.filename)
 
     if file.content_type not in ALLOWED_TYPES:
@@ -45,11 +47,26 @@ async def upload_and_save_file(file: UploadFile) -> dict:
         raise HTTPException(status_code=500, detail=f"Error saving file: {e}")
 
     size = os.path.getsize(dest_path)
-    obj = {
-        "filename": filename,
-        "path": str(dest_path),
-        "content_type": file.content_type,
-        "size_bytes": size,
+
+    new_doc = UploadedDocument(
+        filename=filename,
+        content_type=file.content_type,
+        size_bytes=size,
+        file_path=str(dest_path)
+    )
+
+    # TODO: move into an utility function
+    db.add(new_doc)
+    await db.commit()
+    await db.refresh(new_doc)
+
+    logger.info(f"File uploaded and saved to DB: {filename}")
+
+    return {
+        "id": new_doc.id,
+        "filename": new_doc.filename,
+        "content_type": new_doc.content_type,
+        "size_bytes": new_doc.size_bytes,
+        "path": new_doc.file_path,
+        "created_at": str(new_doc.created_at),
     }
-    logger.info(obj)
-    return obj

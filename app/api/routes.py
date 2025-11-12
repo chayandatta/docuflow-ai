@@ -1,5 +1,7 @@
-from fastapi import APIRouter, UploadFile, File, HTTPException
+from fastapi import APIRouter, UploadFile, File, Depends, HTTPException
 from fastapi.responses import JSONResponse
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.core.database import get_db
 from app.services.file_service import upload_and_save_file
 from app.core.config import logger
 
@@ -9,7 +11,7 @@ router = APIRouter()
 @router.get("/health")
 def health_check():
     """
-    [GET] endpoint:`/health` 
+    [GET] endpoint:`/health`
     API to check health
     """
     resp = {"status": 200, "message": "API backend is healthy"}
@@ -18,13 +20,13 @@ def health_check():
 
 
 @router.post("/upload")
-async def upload_file(file: UploadFile = File(...)):
+async def upload_file(file: UploadFile = File(...), db: AsyncSession = Depends(get_db)):
     """
-    [POST] endpoint:`/upload` 
+    [POST] endpoint:`/upload`
     API to upload the document
     """
     try:
-        result = await upload_and_save_file(file)
+        result = await upload_and_save_file(file, db)
         return JSONResponse(
             content={"message": "File uploaded successfully", **result}, status_code=200
         )

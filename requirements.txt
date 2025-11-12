@@ -3,8 +3,10 @@ uvicorn
 aiofiles
 python-multipart
 sqlalchemy
+aiosqlite
 pydantic
 sentence-transformers
 faiss-cpu
 black
 python-dotenv
+greenlet
