@@ -1,6 +1,7 @@
 from fastapi import APIRouter, UploadFile, File, Depends, HTTPException
 from fastapi.responses import JSONResponse
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy import text
 from app.core.database import get_db
 from app.services.file_service import upload_and_save_file
 from app.core.config import logger
@@ -9,14 +10,29 @@ router = APIRouter()
 
 
 @router.get("/health")
-def health_check():
+async def health_check(db: AsyncSession = Depends(get_db)):
     """
-    [GET] endpoint:`/health`
-    API to check health
+    [GET] endpoint: `/health`
+    Checks API and DB connectivity.
     """
-    resp = {"status": 200, "message": "API backend is healthy"}
-    logger.info(resp)
-    return JSONResponse(resp)
+    response = {"status": "ok", "message": "API backend is healthy"}
+    db_status = "unknown"
+
+    try:
+        # simple check
+        await db.execute(text("SELECT 1"))
+        db_status = "connected"
+    except Exception as e:
+        db_status = f"error: {str(e)}"
+        response["status"] = "degraded"
+        response["message"] = "Database connection issue"
+
+    response["database"] = db_status
+    logger.info(response)
+
+    return JSONResponse(
+        content=response, status_code=200 if db_status == "connected" else 503
+    )
 
 
 @router.post("/upload")
