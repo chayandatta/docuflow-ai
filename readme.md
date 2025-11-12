@@ -21,6 +21,9 @@ to start the server
 python main.py
 ```
 
+Notes:
 https://faiss.ai/index.html#install
+
 https://github.com/faiss-wheels/faiss-wheels
 
+https://pypi.org/project/aiosqlite/

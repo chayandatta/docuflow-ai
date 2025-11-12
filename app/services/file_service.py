@@ -52,7 +52,7 @@ async def upload_and_save_file(file: UploadFile, db: AsyncSession) -> dict:
         filename=filename,
         content_type=file.content_type,
         size_bytes=size,
-        file_path=str(dest_path)
+        file_path=str(dest_path),
     )
 
     # TODO: move into an utility function

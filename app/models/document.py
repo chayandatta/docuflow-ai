@@ -1,13 +1,13 @@
 from sqlalchemy import (
-    Column, 
-    Integer, 
-    String, 
-    Float, 
-    DateTime, 
-    ForeignKey, 
-    Text, 
-    LargeBinary
-    )
+    Column,
+    Integer,
+    String,
+    Float,
+    DateTime,
+    ForeignKey,
+    Text,
+    LargeBinary,
+)
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
 from app.core.database import Base
