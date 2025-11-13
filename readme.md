@@ -31,6 +31,10 @@ python main.py
 
 <img width="1047" height="814" alt="Screenshot 2025-11-13 at 2 17 59 PM" src="https://github.com/user-attachments/assets/08627461-3aa0-4654-9dda-d0fbd4d63691" />
 
+## Test coverage
+
+<img width="1117" height="174" alt="Screenshot 2025-11-13 at 3 23 04 PM" src="https://github.com/user-attachments/assets/1983cb65-bcc1-4d18-89b1-5529d390a943" />
+
 
 Notes:
 - https://faiss.ai/index.html#install
