@@ -10,7 +10,7 @@ def test_health_check():
     resp = client.get("/api/health")
     assert resp.status_code == 200
     data = resp.json()
-    assert data["message"] == "API backend is healthy"
+    assert data["status"] == "ok"
 
 
 def test_file_upload_and_query(tmp_path):
@@ -26,12 +26,9 @@ def test_file_upload_and_query(tmp_path):
     assert "File uploaded successfully" in data["message"]
     doc_id = data.get("id", 1) or 1
 
-    query_payload = {
-        "document_id": doc_id, 
-        "question": "What is this document about?"
-    }
+    query_payload = {"document_id": doc_id, "question": "What is this document about?"}
     query_resp = client.post("/api/query", json=query_payload)
-    
+
     assert query_resp.status_code in (200, 202)
     qdata = query_resp.json()
 
