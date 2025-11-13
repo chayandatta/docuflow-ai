@@ -4,13 +4,14 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 from app.core.config import BASE_DIR
 from app.core.config import logger
 
+# TODO: get the db paths from config
 DB_PATH = os.path.join(BASE_DIR, "data", "rag.db")
 DATABASE_URL = f"sqlite+aiosqlite:///{DB_PATH}"
 
 # async engine
 engine = create_async_engine(DATABASE_URL, echo=False, future=True)
 
-# session factory
+# local session
 AsyncSessionLocal = sessionmaker(
     bind=engine, class_=AsyncSession, expire_on_commit=False
 )

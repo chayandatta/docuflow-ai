@@ -21,6 +21,7 @@ async def extract_text_from_file(file_path: str, content_type: str) -> str:
 
     text = ""
 
+    # this supports 3 types of contents for now
     if content_type == "application/pdf":
         reader = PdfReader(file_path)
         text = "\n".join([page.extract_text() or "" for page in reader.pages])

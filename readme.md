@@ -21,6 +21,11 @@ to start the server
 python main.py
 ```
 
+to test
+```
+pytest -v
+```
+
 ## Postman screenshots:
 
 <img width="1046" height="673" alt="Screenshot 2025-11-13 at 2 17 17 PM" src="https://github.com/user-attachments/assets/a522e851-1d0e-40ea-8adf-a4b178545842" />

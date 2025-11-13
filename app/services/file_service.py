@@ -8,14 +8,13 @@ from app.core.config import UPLOAD_DIR
 from app.core.config import logger
 from app.services.text_extraction_service import process_and_store_chunks
 
-
+# TODO: move to a constant file
 # MIME types
 ALLOWED_TYPES = ["application/pdf", "text/plain", "application/msword"]
 
-
+# TODO: move to a helper file
 def sanitize_filename(filename: str) -> str:
     return os.path.basename(filename).replace(" ", "_")
-
 
 async def upload_and_save_file(file: UploadFile, db: AsyncSession) -> dict:
     filename = sanitize_filename(file.filename)
@@ -27,7 +26,7 @@ async def upload_and_save_file(file: UploadFile, db: AsyncSession) -> dict:
         raise HTTPException(
             status_code=400, detail=f"Unsupported file type: {file.content_type}"
         )
-
+    
     dest_path = UPLOAD_DIR / filename
 
     # Avoid overwriting existing files
@@ -38,7 +37,7 @@ async def upload_and_save_file(file: UploadFile, db: AsyncSession) -> dict:
 
     try:
         async with aiofiles.open(dest_path, "wb") as out_file:
-            while chunk := await file.read(1024 * 1024):  # 1MB
+            while chunk := await file.read(1024 * 1024):  # break into 1MB chunks
                 await out_file.write(chunk)
     except Exception as e:
         # resp = { "status": 500, "message": f"Error saving file: {e}"}
@@ -56,7 +55,7 @@ async def upload_and_save_file(file: UploadFile, db: AsyncSession) -> dict:
         file_path=str(dest_path),
     )
 
-    # TODO: move into an utility function
+    # TODO: extract the common calls & move into an utility function
     db.add(new_doc)
     await db.commit()
     await db.refresh(new_doc)
