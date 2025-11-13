@@ -5,6 +5,7 @@ from app.services.embedding_service import load_faiss_index
 from app.core.config import logger, EMBED_MODEL
 from app.models.document import DocumentChunk
 
+
 async def retrieve_chunks(question: str, db, document_id: int, top_k: int = 3):
     """Embed question -> query FAISS -> return top chunks"""
     try:
@@ -22,8 +23,10 @@ async def retrieve_chunks(question: str, db, document_id: int, top_k: int = 3):
             .where(DocumentChunk.document_id == document_id)
             .where(DocumentChunk.id.in_(chunk_ids))
         )
-        
-        logger.info(f"Retrieving {len(chunk_ids)} chunks for doc_id={document_id}: {chunk_ids}")
+
+        logger.info(
+            f"Retrieving {len(chunk_ids)} chunks for doc_id={document_id}: {chunk_ids}"
+        )
         return [r[0] for r in result.fetchall()]
     except Exception as e:
         logger.exception(f"Embedding job crashed for doc_id={document_id}: {e}")

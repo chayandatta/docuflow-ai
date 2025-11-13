@@ -13,3 +13,6 @@ greenlet
 pypdf
 python-docx
 nltk
+pytest
+pytest-asyncio
+httpx
