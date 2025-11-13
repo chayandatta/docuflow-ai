@@ -12,9 +12,8 @@ load_dotenv(BASE_DIR / ".env")
 DATA_DIR = Path(os.getenv("DATA_DIR", "./data"))
 UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", "./data/uploads"))
 
-# make sure folder exists
-UPLOAD_DIR.mkdir(parents=True, exist_ok=True)  # upload dir
-LOG_DIR.mkdir(parents=True, exist_ok=True)  # log dir
+# make sure upload directory exists
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 # app envs & port
 APP_ENV = os.getenv("APP_ENV", "dev")
@@ -28,11 +27,14 @@ EMBED_MODEL = SentenceTransformer("sentence-transformers/paraphrase-MiniLM-L3-v2
 VECTOR_STORE_PATH = BASE_DIR / "data" / "vector_store.index"
 
 # test directory
-TESTS_DIR = Path(__file__).parent
+TESTS_DIR = BASE_DIR / "tests"
 
 # log
 LOG_DIR = Path(os.getenv("LOG_DIR", "./logs"))
 LOG_FILE = f"{LOG_DIR}/app.log"
+
+# make sure log dir exists
+LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 # Log configure
 log_level = logging.DEBUG if APP_ENV == "dev" else logging.INFO
