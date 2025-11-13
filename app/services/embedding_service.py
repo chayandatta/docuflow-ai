@@ -1,7 +1,7 @@
 import faiss
 import numpy as np
 import os
-from sqlalchemy import text as sql_text
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.database import AsyncSessionLocal
 from app.models.document import DocumentChunk
@@ -25,10 +25,9 @@ async def generate_embeddings_for_chunks(document_id: int):
             await db.commit()
 
             result = await db.execute(
-                sql_text(
-                    "SELECT id, text FROM document_chunks WHERE document_id = :doc_id AND embedding IS NULL"
-                ),
-                {"doc_id": document_id},
+                select(DocumentChunk.id, DocumentChunk.text)
+                .where(DocumentChunk.document_id == document_id)
+                .where(DocumentChunk.embedding.is_(None))
             )
 
             rows = result.fetchall()
