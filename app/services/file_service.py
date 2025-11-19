@@ -12,10 +12,16 @@ from app.services.text_extraction_service import process_and_store_chunks
 # MIME types
 ALLOWED_TYPES = ["application/pdf", "text/plain", "application/msword"]
 
+
 # TODO: move to a helper file
 def sanitize_filename(filename: str) -> str:
     return os.path.basename(filename).replace(" ", "_")
 
+
+# This can be seperated as per concern (seperation of concern)
+# upload_file and save_file
+# which can be extended as different types of files to save
+# and different places to upload (if needed)
 async def upload_and_save_file(file: UploadFile, db: AsyncSession) -> dict:
     filename = sanitize_filename(file.filename)
 
@@ -26,7 +32,7 @@ async def upload_and_save_file(file: UploadFile, db: AsyncSession) -> dict:
         raise HTTPException(
             status_code=400, detail=f"Unsupported file type: {file.content_type}"
         )
-    
+
     dest_path = UPLOAD_DIR / filename
 
     # Avoid overwriting existing files

@@ -5,11 +5,13 @@ from app.core.config import TESTS_DIR
 
 client = TestClient(app)
 
+
 def test_health_check():
     resp = client.get("/api/health")
     assert resp.status_code == 200
     data = resp.json()
     assert data["status"] == "ok"
+
 
 # TODO: make the test file name non-static
 def test_file_upload_and_query(tmp_path):

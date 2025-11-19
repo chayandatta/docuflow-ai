@@ -22,7 +22,7 @@ async def health_check(db: AsyncSession = Depends(get_db)):
     db_status = "unknown"
 
     try:
-        # simple check
+        # simple check (this can be moved also to utilility func instead of keeping here)
         await db.execute(text("SELECT 1"))
         db_status = "connected"
     except Exception as e:
